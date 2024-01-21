@@ -251,3 +251,85 @@ The project will use a [repository](https://github.com/Bilgecrank/hindsite) on G
 * **Pylint:** Code will be linted when submitted as a pull-request to ensure it is complying with PEP-8 standards. 
 * **Code Reviews:** Pull requests to development will require review of another collaborator.   
 * **GitHub Rulesets and Branch Protection:** The main branch is read-only and can only be committed to by the Repo Manager. The development branch can only be updated with pull requests. Neither branch can be forced commits or deleted.
+
+## Threat Model
+A threat model is essential to any application that seeks to enforce security by design. 
+
+### Application Information 
+General information about the Threat Model. 
+
+Title | Description
+-- | --
+Application Name | hindsITe
+Application Version | 0.1
+Description | hindsITe is a tool to organize all aspects of the retrospective piece of the scrum process. It allows teams to join and manage retrospective boards with different templates and formats.
+User 1 | Users, who will use the application to organize and manage teams
+User 2 | Host, who will act as the provider for the application
+Document Owner | Dakota W. Owen
+Participants | The hindsITe Collaborators
+Reviewer | --
+
+### External Dependencies 
+Elements that post a threat to the application outside the source code. 
+
+ID | Description
+-- | --
+1 | The application will be centralized on a server, either privately owned or as part of a PaaS.
+  |  
+
+### Entry Points 
+Open points in which an attack may interact with the system. This is typically areas where information is entered, fields/buttons, the like.
+
+ID | Name | Description | Trust Levels
+-- | -- | -- | --
+1 | HTTPS Port | Primary access by Users is through a web-based front-end. | Anonymous User User with Valid Credentials User with Invalid Credentials
+1.1 | Login Page | Login page for users to gain access to their teams and information. | User with Valid Credentials User with Invalid Credentials Facilitator Database Access Function
+  |   |   |  
+
+### Assets 
+Assets relate to anything that an attack would find worthwhile to justify gaining access to this application 
+
+ID | Name | Description | Trust levels
+-- | -- | -- | --
+1 | User Assets | Assets that relato to users and processes of a system. |  
+1.1 | User Credentials | Username and password information for specific users. | User with Valid Credentials Database Access Function
+1.2 | Privileged Organizational Information | Information that users may want to keep private within their organization. | User with Valid Credentials Database Access Function
+2 | System | Assets relating to the application. |  
+2.1 | Valid Login Session | A session with valid login credentials of a user. | User with Valid Credentials Database Access Function
+2.2 | Access to Database Service | The ability to access the Database and functions related to it | Database Access Function
+  |   |   |  
+
+### Trust Levels 
+Trust levels account represent the access rights that the application grants to users and systems outside itself. 
+ID | Name | Description
+-- | -- | --
+1 | Anonymous User | A user who has accessed the application, but not provided credentials.
+2 | User with Valid Credentials | A user who has accessed the application and has successfully logged in with valid credentials.
+3 | User with Invalid Credentials | A user who has accessed the application, but has attempted to log in with invalid credentials.
+4 | Facilitator | TODO: Define Facilitator role; does it have elevated access? Or is it a type of user?
+5 | Database Access Function | The function used to reach back to the database and read/write data from it.
+  |   |  
+
+### Threat Categorization and Enumeration 
+
+Threats are presented and categorized using the STRIDE framework. 
+TODO: Enumerator further on threats
+
+Threat Type | Threats
+-- | --
+Spoofing | Illegitimate user tries to guess user credentials. Illegitimate user has access to user credentials.
+Tampering | Attempts to access information with illegitimate access.
+Repudiation | No repudiation threats currently
+Information Disclosure | Threat Actor attempts to inject SQL requests into fields to gain read access to database entries they do not have legitimate access to.
+Denial of Service | No denial-of-service threats currently
+Elevation of Privilege | No elevation of privilege threats currently
+
+Threat Mitigations
+Mitigations in place for listed threats.
+
+ID | Threat | Threat Type | Mitigations
+-- | -- | -- | --
+1 | Illegitimate user tries to guess user credentials. | Spoofing | Impose rate-limiting to cut down on brute-force attacks Lock out users after a certain number of login attempts(TODO: determine number) Log all login attempts
+2 | Illegitimate user has access to user credentials. | Spoofing | (TODO: Determine LoE for multi-factor authentication and preventing access due to compromised credentials)
+3 | Threat Actor attempts to inject SQL requests into fields to gain read access to database entries they do not have legitimate access to. | Information Disclosure | Implement input validation on all user fields. Use a library that implements functions to prevent SQL Injection; or use parameterized queries
+  |   |   |  
