@@ -1,7 +1,7 @@
 # hindsITe
 Welcome to the hindsite wiki!
 
-![hindsite](https://github.com/Bilgecrank/hindsite/assets/8432868/9c6450da-295c-4004-a015-d1c8886e275d)
+<img width="200" alt="hindsite" src="https://github.com/Bilgecrank/hindsite/assets/8432868/9c6450da-295c-4004-a015-d1c8886e275d">
 
 ## Project Overview 
 
