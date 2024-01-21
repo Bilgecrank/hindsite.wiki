@@ -168,4 +168,86 @@ The features and functionalities are prioritized as follows:
 * Quality Assurance: Customize test scenarios for each use case, ensuring the app effectively serves facilitators, product owners, and participants. 
 * Risk Management: Identify and address potential role-specific challenges, devising appropriate strategies to mitigate these risks.  
 
- 
+## Schedule
+<img width="588" alt="gantt chart" src="https://github.com/Bilgecrank/hindsite/assets/8432868/da015420-382e-4e95-9001-c7becd143ebb">
+
+## Risk Assessment
+
+ID | Risk | Likelihood | Impact | Owner | Preventative | Damage Control 
+-- | -- | -- | -- | -- | -- | -- 
+1 | Project is not well defined | Medium | High | Product Owner | Well-defined specifications will be drafted to give a clear project vision. | Sprint meetings will be held every two days to ensure that members stay on track.
+2 | A developer is unable to work due to illness/ loss of hardware | Low | High | Project Manager | Project expectations will be defined ahead of time to know where responsibilities lie in case of an emergency. | Reassign issues to other members while sick collaborators indisposed.
+3 | Lack of communication | Medium | Low | Project Manager | Sprint meetings will be conducted regularly (every other day to a week). Issues will be posted to GitHub and cards will be set in Jira. | Ensure that methods/tools of communication are in line with Project’s needs and people’s preferences.
+4 | Scope Creep | Medium | Medium | Project Manager | Commit to the agreed specification and user guide when draft is approved. | Reinforce use of specification as a guide when conducting code reviews
+5 | Delay in Assignment Completion | Low | High | Project Manager | Create clear deadlines for all actions. Implement a Gantt chart to give clear goals. | Restructure deadlines; workflow; or expectations.
+6 | Delay in Pull Request (PR) Approval | Low | Medium | Repo Manager | Have notifications in place for new pull requests. Have no PR sit longer than a day. | Communicate with repo manager; consider reassignment if continuous
+7 | Loss of code/ repository | Low | High | Repo Manager | Local copies of code will be maintained on individual machines. | Push repos to new provider (Bitbucket) until the new repository can be restored.
+8 | Scheduling issues/ conflicts | Medium | Medium | Project Manager | Times for availability are made known to the Project Manager, and meetings are scheduled during collaborator availability. Ensure notifications go out and are seen by all collaborators. | Reassess collaborator availability; ensure that collaborators are being clear with their time commitments.
+9 | Absent Collaborator (Lack of Effort) | Low | High | Project Manager | Declare clear expectations of collaborators’ work and deadlines. Ensure all expectations are communicated clearly prior to execution. | Counsel collaborator on missed expectations; reassess expectations; refer collaborator to instructor. If the issue is planning, reassess forms of communication to ensure all goals are clear.
+10 | Unexpected Security Vulnerability | Low | Medium | Product Owner | Maintain awareness of any issues with non-core libraries used in project. Keep an eye on any potential vulnerabilities that emerge in core libraries. | Review vulnerability posting; patch vulnerability in code as soon as possible and push to development.
+11 | Lack of communication from stakeholder  (instructor) | Low | High | Product Owner | Ensure that project phases are being completed in line with the rubric. Any deviations are communicated to the instructor. | Hold back any potential commits/edits/ updates that do not comply with published rubric and expectations until stakeholder communicates otherwise.
+
+## Communication Plan 
+
+### Communication Channels 
+
+Discord: 
+* General Channel: Used for day-to-day communication and general discussions.
+* Meetings Channel: Specifically designed for organizing and conducting meetings.
+* Announcements Channel: Reserved for important updates and announcements.
+
+Jira: 
+Scrum Meetings: Jira is used for scheduling and documenting scrum meetings and discussions. 
+
+### Meeting Schedule 
+* Daily Scrum Meetings:
+  * Frequency: Daily 
+  * Platform: General Channel on Discord 
+  * Time: Specify the designated time for the daily scrum meetings. 
+* Sprint Retrospectives 
+  * Frequency: At the end of each sprint 
+  * Platform: Meetings Channel on Discord or Jira 
+  * Time: Specify the designated time for sprint retrospectives. 
+* Bi-Weekly Progress Meetings
+  * Frequency: Every two weeks 
+  * Platform: Meetings Channel on Discord 
+  * Time: Specify the designated time for bi-weekly progress meetings. 
+* Reporting Structure: Updates and Announcements
+  * Platform: Discord Announcements Channel 
+  * Frequency: As needed for major updates 
+
+### Issue Tracking 
+
+* Platform: Jira 
+* Responsibility: Assigned team members are responsible for regularly updating and tracking issues. 
+
+### Escalation Procedure 
+
+In case of urgent matters or issues requiring immediate attention: 
+* Designated Person or Team: Specify who team members should escalate concerns to. 
+* Communication Channel: Specify the preferred communication channel for escalations. 
+
+### Guidelines for Effective Communication 
+
+* Be Clear and Concise: Clearly express ideas and provide necessary details. 
+* Timely Responses: Respond to messages and notifications promptly. 
+* Document Decisions: Important decisions and discussions should be documented in Jira or the relevant communication channel. 
+* Use Appropriate Channels: Designated channels should be used for specific types of communication to maintain organization and clarity. 
+
+### Respectful Communication 
+
+* Maintain a professional and respectful tone in all communications. 
+
+### Revision and Updates 
+
+* This Communication Plan will be reviewed and updated weekly to accommodate any changes in project requirements or team dynamics. 
+* This detailed plan ensures that communication is organized, efficient, and aligns with the needs and dynamics of the project team. Regular reviews and updates will help adapt the plan to any changes that may arise during the project.
+
+## Quality Assurance Plan 
+
+The project will use a [repository](https://github.com/Bilgecrank/hindsite) on GitHub to manage quality assurance and give stakeholders the ability to submit issues and request features. Issues will be used to guide development. The following plans and tools are in place to enforce quality: 
+
+* **Trunk-based Development:** The hub will maintain a main branch and a development branch which tertiary branches will be created to submit commits to. When the development branch is ready for release, its commits are merged into the main branch. 
+* **Pylint:** Code will be linted when submitted as a pull-request to ensure it is complying with PEP-8 standards. 
+* **Code Reviews:** Pull requests to development will require review of another collaborator.   
+* **GitHub Rulesets and Branch Protection:** The main branch is read-only and can only be committed to by the Repo Manager. The development branch can only be updated with pull requests. Neither branch can be forced commits or deleted.
