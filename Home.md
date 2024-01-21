@@ -30,3 +30,5 @@ hindsITe will be using the following technical stack for the development of the 
 * High speed internet connection 
 * Email address for logging in 
 * Keyboard and Mouse, or Touch Input for mobile. 
+
+User Personas 
