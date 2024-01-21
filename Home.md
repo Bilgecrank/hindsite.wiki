@@ -32,3 +32,8 @@ hindsITe will be using the following technical stack for the development of the 
 * Keyboard and Mouse, or Touch Input for mobile. 
 
 User Personas 
+<img width="390" alt="scrum" src="https://github.com/Bilgecrank/hindsite/assets/8432868/227d7719-1462-4a5b-8f2e-bbd43a0bc3c7">
+
+<img width="389" alt="owner" src="https://github.com/Bilgecrank/hindsite/assets/8432868/8d04f034-568e-4a8d-aec7-c4cebcf25964">
+
+<img width="389" alt="developer" src="https://github.com/Bilgecrank/hindsite/assets/8432868/b0a3df38-6367-45fc-8bf7-aa914cde86f3">
