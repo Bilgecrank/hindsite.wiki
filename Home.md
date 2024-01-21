@@ -136,3 +136,36 @@ The features and functionalities are prioritized as follows:
 * Required: User-friendly, customizable interface; Feedback collection and organization; Facilitator mode; Participant mode; Action Items; Secure authentication; group invites 
 * Desired: Data export and archive 
 * Optional: Integration with Jira and GitHub 
+
+## Use Cases 
+
+### 1. Facilitator Use Case 
+
+* Objective: Streamline the organization and execution of retrospective meetings. 
+* Essential Features:  
+  * Comprehensive control for session setup and management. 
+  * Efficient tools for gathering and organizing real-time feedback. 
+  * Capabilities to create, allocate, and monitor actionable tasks. 
+
+### 2. Product Owner Use Case 
+
+* Objective: Align product development with customer and stakeholder feedback. 
+* Essential Features:  
+  * Advanced tools for analyzing retrospective data and generating reports. 
+  * Seamless integration with existing project management platforms to aid in backlog management. 
+  * Insightful feedback analysis features aid in strategic planning and decision-making. 
+
+### 3. Participant Use Case 
+
+* Objective: Facilitate active involvement in retrospectives and task follow-ups. 
+* Essential Features:  
+  * User-friendly interface for interactive feedback during meetings. 
+  * Features to view, update, and track personal and team action items. 
+  * Easy access to meeting summaries and relevant materials for ongoing reference. 
+
+### Integrating use cases into the project plan 
+* Feature Development: Prioritize the inclusion of these role-specific features in the app's design and development stages. 
+* Quality Assurance: Customize test scenarios for each use case, ensuring the app effectively serves facilitators, product owners, and participants. 
+* Risk Management: Identify and address potential role-specific challenges, devising appropriate strategies to mitigate these risks.  
+
+ 
