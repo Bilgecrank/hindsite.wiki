@@ -1,6 +1,8 @@
 # hindsITe
 Welcome to the hindsite wiki!
 
+![hindsite](https://github.com/Bilgecrank/hindsite/assets/8432868/9c6450da-295c-4004-a015-d1c8886e275d)
+
 ## Project Overview 
 
 hindsITe is a collaborative sprint retrospective tool designed for Scrum Masters and Developers to work together to reflect on the scrum process, identify areas the team is strong in, and areas that could benefit from process improvement. It empowers the Product Owner to represent the customer and stakeholder needs and enables them to make decisions regarding the product backlog. Users of hindsITe can conduct more efficient, data-driven retrospectives and get back to what’s important to their end-users, developing new features and fixing bugs. It empowers the developers to be more flexible in their approach and enables them to take advantage of process improvements many times during the software development lifecycle with the following features: 
