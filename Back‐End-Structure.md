@@ -1,5 +1,3 @@
-# Back-End Structure
-
 The back-end as of 11FEB24 runs off of [SQLAlchemy](https://www.sqlalchemy.org), modeling tables dynamically in to pass data to the front end. A review of the [SQLAlchemy Quickstart](https://docs.sqlalchemy.org/en/20/orm/quickstart.html) is highly recommended before diving into the back-end.
 
 This is the current structure, not including the contents of tables and templates:
@@ -176,7 +174,7 @@ def login(email: str, password: str):
     return False
 ```
 
-### routes.py
+### `routes.py`
 Here is where we talk with the front-end. It should import `routes` from the set up variable in `db_setup.py`. It should also only need to import `authenticate.py` in order to get the functions working. This is an example of untested registration page:
 
 ```python
