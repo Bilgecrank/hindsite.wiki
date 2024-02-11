@@ -40,6 +40,15 @@ The important thing about understanding the back-end is that it *all* inherits f
 
 The connecting lines show the direction of imports. Anything that doesn't say `import` is importing that specific variable(such as `db`, `app`, or `User`) to that module. Anything that says `import` is bringing in that module wholesale for functions.
 
+### `main.py`
+By the end of this project, except imports, `main.py` should only contain:
+```python
+from hindsite.db_setup import app
+
+if __name__ == '__main__':
+    app.run(debug=True, port=os.getenv("PORT", default="80"))
+```
+
 ### `db_setup.py`
 Information used by the rest of the backend and stored in master variables such as `db`, `app`, or `routes` is created and stored here and then fired away to inheriting modules. Putting configuration here makes it save to distribute a Flask/SQLAlchemy in several modules like we have. So far we instantiate the following here:
 - Environment variables
@@ -73,5 +82,14 @@ class User(db.Model):  # pylint: disable=too-few-public-methods
 
 A quick break down is that the `User` class inherits from `db.Model`. We manually define the table's name with `__tablename__` and define futher attributes as needed. In this case `id` uses `intpk` from `db_setup.py` to define a primary_key and the mapping is more specifically defined with `mapped_column` with an `init=False` to tell SQLAlchemy that this value does not need to be defined manually at initialization(PKs are automatically defined). Types can be further annotated by using `Optional[]` to define whether or not the attribute can be null. For example `Optional[str]` is supplied to the `first_name` attribute, which signals to SQLAlchemy that it isn't necessary and *could* be null.
 
-Towards the bottom is `password` and `groups`. These two attributes are important because they are defined as relationships. These attributes *could* written like the ones before, but we can't do that as we'd have to import the 
+Towards the bottom is `password` and `groups`. These two attributes are important because they are defined as relationships. [Relationships](https://docs.sqlalchemy.org/en/20/orm/basic_relationships.html) are ways of SQLAlchemy allowing a developer to call tables related to this one by calling the attribute. For example:
+```python
+    fabius = User(display_name='FabulousB',
+                  email='fabulousbile@chaos.org')
+    fabius.password = [Password(user_id=fabius,
+                           password='Fabulous')]  #Note that the entry must enclosed as a list/list-like structure.
+    db.session.add(fabius)
+    db.session.commit()
+```
+This will commit not just the `User` entry, but the `Password` entry associated with it. In the case of the `User` model, it has one password, but its `groups` entry will return all groups associated with it.
 
